@@ -119,15 +119,15 @@ const features: FeatureRowProps[] = [
     eyebrow: "My Colleges",
     title: (
       <>
-        Your real chances,
+        See where you stand,
         <br /> school by school
       </>
     ),
     description:
-      "Build your college list and see honest admission chances based on your actual profile — not inflated guesses.",
+      "Build your college list and get profile-based admission estimates — shown as an honest range with a confidence level, not a single guaranteed number.",
     bullets: [
-      "1,500+ colleges with real admissions data",
-      "Holistic chancing with an honest range",
+      "1,500+ colleges with real, published admissions data",
+      "Estimated chances as a range, with the drivers behind them",
       "Field-fit and application plans per school",
     ],
     cta: { label: "Explore colleges", href: "/dashboard/colleges" },
@@ -150,10 +150,10 @@ const features: FeatureRowProps[] = [
       </>
     ),
     description:
-      "AppGap scores your activity descriptions and additional-info section and shows you how to sharpen them line by line.",
+      "AppGap scores your activity descriptions and additional-info section and shows you, line by line, how to make them clearer, more specific, and more truthful — in your own words.",
     bullets: [
       "Each activity scored on verb, specificity, and impact",
-      "Polish, rewrite, and template modes",
+      "Suggested rewrites use only facts you've entered — never invented",
       "Guidance built on the current Common App",
     ],
     cta: {
@@ -178,9 +178,9 @@ const features: FeatureRowProps[] = [
       </>
     ),
     description:
-      "Draft, clone, and refine your personal statement and supplemental essays with line-by-line AI coaching toward a stronger story.",
+      "Draft and revise your personal statement and supplemental essays with line-by-line feedback — AppGap coaches and grades, but never writes or rewrites your essay for you.",
     bullets: [
-      "Line-by-line feedback and grading",
+      "Line-by-line feedback and grading — you do the writing",
       "Per-college supplemental workspaces",
       "Finalize a clean snapshot when you're ready",
     ],

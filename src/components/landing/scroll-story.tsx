@@ -48,7 +48,7 @@ const BEATS: Beat[] = [
   {
     eyebrow: "04",
     title: "Then you know where you stand",
-    body: "Real chances, school by school — matched against students who actually got in.",
+    body: "Profile-based admission estimates, school by school — an honest range weighed against each school's published selectivity, not a guaranteed number.",
   },
 ];
 
@@ -259,7 +259,7 @@ function ChancesPanel() {
             You're in range
           </p>
           <p className="text-xs text-white/55">
-            Chances from your real profile — no inflated guesses.
+            Profile-based estimates — an honest range, not a promise.
           </p>
         </div>
       </div>
