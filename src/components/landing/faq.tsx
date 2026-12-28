@@ -15,11 +15,15 @@ const faqs = [
   },
   {
     q: "How are my chances calculated?",
-    a: "Chances come from a holistic model that weighs your academics, course rigor, activities, and awards against each school's selectivity — presented as an honest range, not a single inflated number.",
+    a: "A statistical model weighs your academics, course rigor, activities, and awards against each school's published admission rate and test-score ranges — shown as an estimated range with a confidence level. The estimates are based on published school data, never matched to specific individual applicants, and are not a prediction of any real decision.",
   },
   {
     q: "Can AppGap help with my essays?",
-    a: "Yes. AppGap scores your activities and additional-info sections, and the Personal Statement and supplemental-essay workspaces give line-by-line coaching toward stronger drafts.",
+    a: "Yes — as a coach, not a ghostwriter. AppGap scores your activities and additional-info sections and gives line-by-line feedback on your personal statement and supplemental essays. For your essays it never writes or rewrites your prose; the words stay yours. For activity descriptions it may suggest tightened wording, but only from facts you've already entered.",
+  },
+  {
+    q: "How does AppGap use AI — and what are its limits?",
+    a: "AppGap uses AI to evaluate what you enter — scoring your profile across six categories, flagging gaps, and giving structured feedback on your writing. It does not decide admissions, speak for any college, or guarantee an outcome, and it can be wrong or miss context about your situation. Treat its feedback as one informed opinion to review and question, not the final word. It's a tool to help you think and self-edit — not a replacement for a counselor, teacher, or professional advice, and you remain the author of everything you submit.",
   },
 ];
 
