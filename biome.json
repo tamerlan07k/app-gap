@@ -5,6 +5,7 @@
       "**",
       "!.next",
       "!.agents",
+      "!design-review",
       "!.claude/worktrees",
       "!supabase/.temp",
       "!appgap-admissions-video",

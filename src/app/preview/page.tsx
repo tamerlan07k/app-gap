@@ -338,7 +338,7 @@ function Showcase() {
         <div className="relative mt-14">
           <div data-io className="io-reveal delay-1">
             <AppWindow
-              url="appgap.co/dashboard"
+              url="tryappgap.com/dashboard"
               label="Your AppGap dashboard"
               icon={Gauge}
               media={{
@@ -396,7 +396,7 @@ function CoachRow() {
       <div className="relative mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2">
         <div data-io className="io-reveal order-2 lg:order-1">
           <AppWindow
-            url="appgap.co/dashboard"
+            url="tryappgap.com/dashboard"
             label="AppGap Score"
             icon={Gauge}
             media={{

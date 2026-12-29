@@ -31,7 +31,7 @@ type AppWindowProps = {
  * tasteful teal placeholder stands in.
  */
 export function AppWindow({
-  url = "appgap.co",
+  url = "tryappgap.com",
   media,
   label,
   icon: Icon,

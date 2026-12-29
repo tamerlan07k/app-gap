@@ -72,7 +72,7 @@ function Hero() {
       {/* Hero product preview */}
       <div className="animate-fade-up [animation-delay:0.48s] relative mx-auto mt-16 max-w-5xl">
         <AppWindow
-          url="appgap.co/dashboard"
+          url="tryappgap.com/dashboard"
           label="Your AppGap dashboard"
           icon={Gauge}
           media={{
@@ -107,7 +107,7 @@ const features: FeatureRowProps[] = [
     ],
     cta: { label: "Get my score", href: "/dashboard" },
     icon: Gauge,
-    url: "appgap.co/dashboard",
+    url: "tryappgap.com/dashboard",
     media: {
       src: "/landing/appgap-score-v3.png",
       kind: "image",
@@ -132,7 +132,7 @@ const features: FeatureRowProps[] = [
     ],
     cta: { label: "Explore colleges", href: "/dashboard/colleges" },
     icon: GraduationCap,
-    url: "appgap.co/dashboard/colleges",
+    url: "tryappgap.com/dashboard/colleges",
     media: {
       src: "/landing/my-colleges-v3.png",
       kind: "image",
@@ -161,7 +161,7 @@ const features: FeatureRowProps[] = [
       href: "/dashboard/application-writing",
     },
     icon: PenLine,
-    url: "appgap.co/dashboard/application-writing",
+    url: "tryappgap.com/dashboard/application-writing",
     media: {
       src: "/landing/application-writing-v3.png",
       kind: "image",
@@ -189,7 +189,7 @@ const features: FeatureRowProps[] = [
       href: "/dashboard/application-writing/personal-statement",
     },
     icon: Sparkles,
-    url: "appgap.co/dashboard/application-writing/personal-statement",
+    url: "tryappgap.com/dashboard/application-writing/personal-statement",
     media: {
       src: "/landing/personal-statement-v3.png",
       kind: "image",
@@ -215,7 +215,7 @@ const features: FeatureRowProps[] = [
     ],
     cta: { label: "Build my roadmap", href: "/dashboard/workspace" },
     icon: Compass,
-    url: "appgap.co/dashboard/workspace",
+    url: "tryappgap.com/dashboard/workspace",
     media: {
       src: "/landing/my-roadmap-v3.png",
       kind: "image",

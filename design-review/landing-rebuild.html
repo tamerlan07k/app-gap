@@ -68,7 +68,7 @@ img,svg{ display:block; max-width:100%; }
 
 .wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter); }
 .eyebrow{
-  font-family:"Manrope"; font-weight:700; font-size:.72rem; letter-spacing:.2em;
+  font-family:"Manrope", sans-serif; font-weight:700; font-size:.72rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--teal-deep);
 }
 .muted{ color:var(--ink-2); }
@@ -77,7 +77,7 @@ img,svg{ display:block; max-width:100%; }
 .btn{
   --bg:var(--teal);
   display:inline-flex; align-items:center; gap:.55rem;
-  font-family:"Manrope"; font-weight:700; font-size:.95rem; letter-spacing:-0.01em;
+  font-family:"Manrope", sans-serif; font-weight:700; font-size:.95rem; letter-spacing:-0.01em;
   padding:.85rem 1.4rem; border-radius:999px; border:1px solid transparent;
   cursor:pointer; position:relative; transition:transform .5s var(--ease), box-shadow .4s var(--ease), background .3s;
   will-change:transform;
@@ -109,13 +109,13 @@ header.nav.scrolled{
   border-bottom-color:var(--line);
 }
 .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:70px; }
-.brand{ display:flex; align-items:center; gap:.6rem; font-family:"Manrope"; font-weight:800; font-size:1.12rem; letter-spacing:-0.03em; }
+.brand{ display:flex; align-items:center; gap:.6rem; font-family:"Manrope", sans-serif; font-weight:800; font-size:1.12rem; letter-spacing:-0.03em; }
 .brand .mark{ width:26px; height:32px; }
 .nav-links{ display:flex; align-items:center; gap:2rem; }
 .nav-links a.lnk{ font-size:.92rem; font-weight:500; color:var(--ink-2); transition:color .25s; }
 .nav-links a.lnk:hover{ color:var(--ink); }
 .nav-cta{ display:flex; align-items:center; gap:.9rem; }
-.nav-cta .signin{ font-family:"Manrope"; font-weight:600; font-size:.92rem; color:var(--ink-2); }
+.nav-cta .signin{ font-family:"Manrope", sans-serif; font-weight:600; font-size:.92rem; color:var(--ink-2); }
 .nav-cta .signin:hover{ color:var(--ink); }
 @media (max-width:860px){ .nav-links, .nav-cta .signin{ display:none; } }
 
@@ -152,7 +152,7 @@ header.nav.scrolled{
   display:inline-flex; align-items:center; gap:.5rem;
   padding:.4rem .85rem .4rem .6rem; border-radius:999px;
   background:var(--teal-wash); border:1px solid oklch(0.56 0.11 200 / .2);
-  font-family:"Manrope"; font-weight:700; font-size:.76rem; letter-spacing:.02em; color:var(--teal-deep);
+  font-family:"Manrope", sans-serif; font-weight:700; font-size:.76rem; letter-spacing:.02em; color:var(--teal-deep);
 }
 .pill .dot{ width:7px; height:7px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 4px oklch(0.56 0.11 200 / .18); animation:pulse 2.4s ease-in-out infinite; }
 @keyframes pulse{ 50%{ box-shadow:0 0 0 7px oklch(0.56 0.11 200 / 0); } }
@@ -173,7 +173,7 @@ header.nav.scrolled{
 .trust-line .avatars span{
   width:26px; height:26px; border-radius:50%; margin-left:-8px; border:2px solid var(--bg);
   background:linear-gradient(135deg, oklch(0.7 0.1 200), oklch(0.5 0.1 210)); font-size:.6rem; color:#fff;
-  display:grid; place-items:center; font-family:"Manrope"; font-weight:700;
+  display:grid; place-items:center; font-family:"Manrope", sans-serif; font-weight:700;
 }
 .trust-line .avatars span:first-child{ margin-left:0; }
 
@@ -185,10 +185,10 @@ header.nav.scrolled{
 }
 .score-card .sc-head{ display:flex; align-items:center; justify-content:space-between; }
 .sc-head .who{ display:flex; align-items:center; gap:.65rem; }
-.sc-head .ava{ width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg, var(--navy-2), var(--navy)); color:#fff; display:grid; place-items:center; font-family:"Manrope"; font-weight:800; font-size:.9rem; }
-.sc-head .nm{ font-family:"Manrope"; font-weight:700; font-size:.95rem; line-height:1.1; }
+.sc-head .ava{ width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg, var(--navy-2), var(--navy)); color:#fff; display:grid; place-items:center; font-family:"Manrope", sans-serif; font-weight:800; font-size:.9rem; }
+.sc-head .nm{ font-family:"Manrope", sans-serif; font-weight:700; font-size:.95rem; line-height:1.1; }
 .sc-head .sub{ font-size:.75rem; color:var(--ink-3); }
-.sc-head .tag{ font-family:"Manrope"; font-weight:700; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-deep); background:var(--teal-wash); border:1px solid oklch(0.56 0.11 200 / .2); padding:.3rem .55rem; border-radius:999px; }
+.sc-head .tag{ font-family:"Manrope", sans-serif; font-weight:700; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-deep); background:var(--teal-wash); border:1px solid oklch(0.56 0.11 200 / .2); padding:.3rem .55rem; border-radius:999px; }
 
 .gauge-row{ display:flex; align-items:center; gap:1.3rem; margin:1.3rem 0 .4rem; }
 .gauge{ position:relative; width:128px; height:128px; flex:none; }
@@ -196,12 +196,12 @@ header.nav.scrolled{
 .gauge .track{ fill:none; stroke:var(--line); stroke-width:11; }
 .gauge .fill{ fill:none; stroke:url(#scoreGrad); stroke-width:11; stroke-linecap:round; stroke-dasharray:var(--circ); stroke-dashoffset:var(--circ); transition:stroke-dashoffset 1.6s var(--ease); }
 .gauge .num{ position:absolute; inset:0; display:grid; place-content:center; text-align:center; }
-.gauge .num b{ font-family:"Manrope"; font-weight:800; font-size:2.3rem; letter-spacing:-0.04em; line-height:1; }
+.gauge .num b{ font-family:"Manrope", sans-serif; font-weight:800; font-size:2.3rem; letter-spacing:-0.04em; line-height:1; }
 .gauge .num small{ display:block; font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin-top:.25rem; }
 .cats{ flex:1; display:flex; flex-direction:column; gap:.6rem; min-width:0; }
 .cat{ display:grid; grid-template-columns:1fr auto; gap:.3rem .6rem; align-items:center; }
 .cat .cl{ font-size:.78rem; font-weight:500; color:var(--ink-2); }
-.cat .cv{ font-family:"Manrope"; font-weight:700; font-size:.76rem; color:var(--ink); }
+.cat .cv{ font-family:"Manrope", sans-serif; font-weight:700; font-size:.76rem; color:var(--ink); }
 .cat .bar{ grid-column:1 / -1; height:6px; border-radius:999px; background:var(--bg-2); overflow:hidden; }
 .cat .bar i{ display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, oklch(0.6 0.11 200), var(--teal)); transition:width 1.3s var(--ease); }
 .cat.warn .bar i{ background:linear-gradient(90deg, oklch(0.82 0.13 70), var(--amber)); }
@@ -215,7 +215,7 @@ header.nav.scrolled{
 .chip{
   position:absolute; z-index:3; background:var(--surface); border:1px solid var(--line);
   border-radius:12px; padding:.5rem .7rem; box-shadow:var(--shadow-md);
-  font-family:"Manrope"; font-weight:700; font-size:.76rem; display:flex; align-items:center; gap:.45rem;
+  font-family:"Manrope", sans-serif; font-weight:700; font-size:.76rem; display:flex; align-items:center; gap:.45rem;
   animation:float 6s ease-in-out infinite;
 }
 .chip .d{ width:8px; height:8px; border-radius:50%; }
@@ -234,7 +234,7 @@ header.nav.scrolled{
 @keyframes scroll{ to{ transform:translateX(-50%); } }
 .marquee:hover .marquee-track{ animation-play-state:paused; }
 .college{ display:flex; align-items:center; gap:.6rem; padding:.5rem .95rem; border:1px solid var(--line); border-radius:999px; background:oklch(1 0 0 / .6); white-space:nowrap; }
-.college .ini{ width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-family:"Manrope"; font-weight:800; font-size:.66rem; }
+.college .ini{ width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-family:"Manrope", sans-serif; font-weight:800; font-size:.66rem; }
 .college span.nm{ font-size:.86rem; font-weight:600; color:var(--ink-2); }
 
 /* ---- Section scaffolding --------------------------------------------------- */
@@ -254,7 +254,7 @@ header.nav.scrolled{
 .cell .ic{ width:40px; height:40px; border-radius:12px; background:var(--teal-wash); color:var(--teal-deep); display:grid; place-items:center; margin-bottom:1rem; }
 .cell h3{ font-size:1.28rem; letter-spacing:-0.03em; }
 .cell p{ margin-top:.55rem; font-size:.96rem; color:var(--ink-2); line-height:1.55; }
-.cell .lk{ margin-top:1.1rem; display:inline-flex; align-items:center; gap:.4rem; font-family:"Manrope"; font-weight:700; font-size:.86rem; color:var(--teal-deep); }
+.cell .lk{ margin-top:1.1rem; display:inline-flex; align-items:center; gap:.4rem; font-family:"Manrope", sans-serif; font-weight:700; font-size:.86rem; color:var(--teal-deep); }
 .cell .lk svg{ width:15px; height:15px; transition:transform .35s var(--ease); }
 .cell:hover .lk svg{ transform:translateX(4px); }
 .cell.span-3{ grid-column:span 3; }
@@ -266,18 +266,18 @@ header.nav.scrolled{
 
 /* mini visual: chance meter inside feature-hero */
 .mini-chance{ margin-top:1.3rem; display:flex; align-items:center; gap:1rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:1rem 1.1rem; box-shadow:var(--shadow-sm); }
-.mini-chance .big{ font-family:"Manrope"; font-weight:800; font-size:2rem; letter-spacing:-0.04em; color:var(--teal-deep); }
+.mini-chance .big{ font-family:"Manrope", sans-serif; font-weight:800; font-size:2rem; letter-spacing:-0.04em; color:var(--teal-deep); }
 .mini-chance .mc-body{ flex:1; }
-.mini-chance .mc-body .nm{ font-family:"Manrope"; font-weight:700; font-size:.92rem; }
+.mini-chance .mc-body .nm{ font-family:"Manrope", sans-serif; font-weight:700; font-size:.92rem; }
 .mini-chance .mc-body .mt{ font-size:.76rem; color:var(--ink-3); margin-bottom:.4rem; }
 .mini-chance .mc-bar{ height:7px; border-radius:999px; background:var(--bg-2); overflow:hidden; }
 .mini-chance .mc-bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg, oklch(0.6 0.11 200), var(--teal)); border-radius:999px; transition:width 1.4s var(--ease); }
-.mc-label{ font-family:"Manrope"; font-weight:700; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; padding:.22rem .5rem; border-radius:999px; background:oklch(0.74 0.14 66 / .16); color:oklch(0.5 0.12 66); }
+.mc-label{ font-family:"Manrope", sans-serif; font-weight:700; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; padding:.22rem .5rem; border-radius:999px; background:oklch(0.74 0.14 66 / .16); color:oklch(0.5 0.12 66); }
 
 /* mini visual: scored activity line */
 .activity-mini{ margin-top:1.2rem; display:flex; flex-direction:column; gap:.5rem; }
 .activity-mini .ln{ display:flex; align-items:center; gap:.55rem; font-size:.82rem; }
-.activity-mini .sc{ font-family:"Manrope"; font-weight:800; font-size:.8rem; width:30px; height:30px; border-radius:9px; display:grid; place-items:center; flex:none; }
+.activity-mini .sc{ font-family:"Manrope", sans-serif; font-weight:800; font-size:.8rem; width:30px; height:30px; border-radius:9px; display:grid; place-items:center; flex:none; }
 .activity-mini .sc.g{ background:var(--teal-wash); color:var(--teal-deep); }
 .activity-mini .sc.a{ background:oklch(0.74 0.14 66 / .16); color:oklch(0.5 0.12 66); }
 .activity-mini .tx{ color:var(--ink-2); }
@@ -287,7 +287,7 @@ header.nav.scrolled{
 .steps{ margin-top:clamp(40px,6vh,60px); display:grid; grid-template-columns:repeat(3,1fr); gap:20px; counter-reset:step; }
 @media (max-width:820px){ .steps{ grid-template-columns:1fr; } }
 .step{ position:relative; padding:1.9rem 1.6rem 1.7rem; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--surface); }
-.step::before{ counter-increment:step; content:"0" counter(step); font-family:"Manrope"; font-weight:800; font-size:2.6rem; letter-spacing:-0.05em; color:oklch(0.56 0.11 200 / .18); line-height:1; }
+.step::before{ counter-increment:step; content:"0" counter(step); font-family:"Manrope", sans-serif; font-weight:800; font-size:2.6rem; letter-spacing:-0.05em; color:oklch(0.56 0.11 200 / .18); line-height:1; }
 .step h3{ margin-top:.7rem; font-size:1.2rem; }
 .step p{ margin-top:.5rem; font-size:.94rem; color:var(--ink-2); }
 
@@ -305,31 +305,31 @@ header.nav.scrolled{
 .odds p{ margin-top:1.2rem; font-size:1.12rem; color:oklch(0.9 0.015 210 / .7); max-width:36rem; }
 .stats{ margin-top:clamp(42px,6vh,64px); display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
 @media (max-width:720px){ .stats{ grid-template-columns:repeat(2,1fr); gap:34px 20px; } }
-.stat .v{ font-family:"Manrope"; font-weight:800; font-size:clamp(2.6rem,5vw,3.4rem); letter-spacing:-0.045em; color:#fff; }
+.stat .v{ font-family:"Manrope", sans-serif; font-weight:800; font-size:clamp(2.6rem,5vw,3.4rem); letter-spacing:-0.045em; color:#fff; }
 .stat .v span{ color:oklch(0.8 0.11 194); }
 .stat .l{ margin-top:.4rem; font-size:.9rem; color:oklch(0.9 0.015 210 / .6); }
 
 /* ---- Founder --------------------------------------------------------------- */
 .founder{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(36px,6vw,80px); align-items:center; }
 @media (max-width:860px){ .founder{ grid-template-columns:1fr; text-align:center; } }
-.founder .f-tag{ display:inline-flex; align-items:center; gap:.5rem; font-family:"Manrope"; font-weight:700; font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-deep); }
+.founder .f-tag{ display:inline-flex; align-items:center; gap:.5rem; font-family:"Manrope", sans-serif; font-weight:700; font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-deep); }
 .founder h2{ font-size:clamp(2rem,4.4vw,3.1rem); margin-top:1rem; }
 .founder p.body{ margin-top:1.3rem; font-size:1.1rem; color:var(--ink-2); max-width:34rem; line-height:1.64; }
 @media (max-width:860px){ .founder p.body{ margin-inline:auto; } }
-.founder .sign{ margin-top:1.5rem; font-family:"Caveat"; font-weight:700; font-size:1.7rem; color:var(--ink); }
+.founder .sign{ margin-top:1.5rem; font-family:"Caveat", cursive; font-weight:700; font-size:1.7rem; color:var(--ink); }
 .founder .role{ font-size:.82rem; color:var(--ink-3); margin-top:.1rem; }
 .portrait{ position:relative; width:min(340px,80%); margin-inline:auto; aspect-ratio:1; }
 .portrait .ring{ position:absolute; inset:0; }
 .portrait .ring path{ fill:none; stroke:var(--teal); stroke-width:3; stroke-linecap:round; }
 .portrait .photo{ position:absolute; inset:7%; border-radius:50%; overflow:hidden; background:linear-gradient(160deg, var(--teal-wash), oklch(0.9 0.04 200)); display:grid; place-items:center; ring:1px solid oklch(0.56 0.11 200 / .2); box-shadow:inset 0 0 0 1px oklch(0.56 0.11 200 / .25); }
-.portrait .photo span{ font-family:"Manrope"; font-weight:800; font-size:4rem; color:oklch(0.5 0.1 202 / .55); letter-spacing:-0.04em; }
-.portrait .note{ position:absolute; right:-6%; bottom:4%; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-md); border-radius:12px; padding:.55rem .8rem; font-family:"Caveat"; font-weight:700; font-size:1.1rem; color:var(--teal-deep); rotate:-4deg; }
+.portrait .photo span{ font-family:"Manrope", sans-serif; font-weight:800; font-size:4rem; color:oklch(0.5 0.1 202 / .55); letter-spacing:-0.04em; }
+.portrait .note{ position:absolute; right:-6%; bottom:4%; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-md); border-radius:12px; padding:.55rem .8rem; font-family:"Caveat", cursive; font-weight:700; font-size:1.1rem; color:var(--teal-deep); rotate:-4deg; }
 
 /* ---- FAQ ------------------------------------------------------------------- */
 .faq-list{ margin-top:clamp(36px,5vh,52px); display:flex; flex-direction:column; gap:.7rem; max-width:48rem; margin-inline:auto; }
 details.faq{ border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); overflow:hidden; transition:border-color .3s, background .3s; }
 details.faq[open]{ border-color:oklch(0.56 0.11 200 / .35); background:var(--teal-wash); }
-details.faq summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.15rem 1.3rem; font-family:"Manrope"; font-weight:700; font-size:1.04rem; letter-spacing:-0.02em; }
+details.faq summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.15rem 1.3rem; font-family:"Manrope", sans-serif; font-weight:700; font-size:1.04rem; letter-spacing:-0.02em; }
 details.faq summary::-webkit-details-marker{ display:none; }
 details.faq .plus{ flex:none; width:22px; height:22px; position:relative; transition:transform .3s var(--ease); }
 details.faq .plus::before,.plus::after{ content:""; position:absolute; background:var(--teal); border-radius:2px; }
@@ -353,7 +353,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
 @media (max-width:760px){ .ft-top{ grid-template-columns:1fr; gap:28px; } }
 .ft .brand{ margin-bottom:1rem; }
 .ft-top p.desc{ font-size:.88rem; color:var(--ink-2); line-height:1.6; max-width:30rem; }
-.ft-col h4{ font-family:"Manrope"; font-weight:700; font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin-bottom:.9rem; }
+.ft-col h4{ font-family:"Manrope", sans-serif; font-weight:700; font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin-bottom:.9rem; }
 .ft-col a{ display:block; font-size:.9rem; color:var(--ink-2); padding:.28rem 0; transition:color .25s; }
 .ft-col a:hover{ color:var(--teal-deep); }
 .disclaimer{ margin-top:2.2rem; padding:1rem 1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); font-size:.78rem; color:var(--ink-3); line-height:1.55; }
@@ -392,7 +392,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top">
-      <svg class="mark" viewBox="0 0 36 44" aria-label="AppGap logo">
+      <svg class="mark" viewBox="0 0 36 44" role="img" aria-label="AppGap logo">
         <path class="body" d="M17 7 Q18 2 19 7 L34.5 43 L26 43 L19 27 Q18 24 17 27 L10 43 L1.5 43 Z"/>
         <rect class="blk" x="10" y="33" width="6" height="6" rx="1.5"/>
         <rect class="blk" x="20" y="33" width="6" height="6" rx="1.5"/>
@@ -409,7 +409,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
     <div class="nav-cta">
       <a class="signin" href="#">Sign in</a>
       <a class="btn btn-primary" data-magnetic href="#">Try AppGap free
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
   </div>
@@ -426,7 +426,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
       <h1>
         College admissions,<br>
         finally <span class="accent">clear.
-          <svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 14 C70 5 150 4 210 9 C250 12 285 11 296 7"/></svg>
+          <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C70 5 150 4 210 9 C250 12 285 11 296 7"/></svg>
         </span>
       </h1>
       <p class="lead">
@@ -436,7 +436,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary btn-lg" data-magnetic href="#">Get started free
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
       </div>
@@ -462,7 +462,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
 
         <div class="gauge-row">
           <div class="gauge" data-gauge>
-            <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="fill" cx="60" cy="60" r="52"/></svg>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="fill" cx="60" cy="60" r="52"/></svg>
             <div class="num"><b data-count="72">0</b><small>Overall</small></div>
           </div>
           <div class="cats">
@@ -474,7 +474,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
         </div>
 
         <div class="sc-foot">
-          <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></span>
+          <span class="ic"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></span>
           <p><b>Biggest gap: Awards.</b> You have the activities — now turn two of them into recognized results before November.</p>
         </div>
       </div>
@@ -500,7 +500,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
     <div class="bento">
       <!-- Score — feature hero -->
       <article class="cell span-3 feature-hero reveal">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span>
         <h3>See exactly where your profile stands</h3>
         <p>AppGap scores your academics, activities, and awards across six categories — so you know what's strong and what's holding you back. Honest, specific feedback, not "show more passion."</p>
         <div class="mini-chance">
@@ -516,15 +516,15 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
 
       <!-- Colleges -->
       <article class="cell span-3 reveal d1">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 4 2 10l10 6 10-6Z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 4 2 10l10 6 10-6Z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg></span>
         <h3>Your real chances, school by school</h3>
         <p>Build your college list and see honest admission chances based on your actual profile — 1,500+ colleges, holistic chancing with a real range, and field-fit for every school.</p>
-        <a class="lk" href="#">Explore colleges <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="lk" href="#">Explore colleges <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
       <!-- Application writing -->
       <article class="cell span-2 reveal">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
         <h3>Make every activity count</h3>
         <p>Each line scored on verb, specificity, and impact — with polish, rewrite, and template modes.</p>
         <div class="activity-mini">
@@ -535,18 +535,18 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
 
       <!-- Personal statement -->
       <article class="cell span-2 reveal d1">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 10l-5 3.6L16.5 20 12 16.5 7.5 20 9 13.6 4 10l6.1-1.2L12 3Z"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 10l-5 3.6L16.5 20 12 16.5 7.5 20 9 13.6 4 10l6.1-1.2L12 3Z"/></svg></span>
         <h3>Essays that actually land</h3>
         <p>Draft, clone, and refine your personal statement and supplementals with line-by-line AI coaching toward a stronger story.</p>
-        <a class="lk" href="#">Start an essay <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="lk" href="#">Start an essay <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
       <!-- Roadmap -->
       <article class="cell span-2 reveal d2">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 4 9v12l5-3 6 3 5-3V6l-5 3-6-3Z"/><path d="M9 6v12M15 9v12"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 4 9v12l5-3 6 3 5-3V6l-5 3-6-3Z"/><path d="M9 6v12M15 9v12"/></svg></span>
         <h3>A plan built around your timeline</h3>
         <p>Turn your gaps into a personalized, step-by-step plan tuned to your grade and your test and application dates.</p>
-        <a class="lk" href="#">Build my roadmap <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="lk" href="#">Build my roadmap <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
   </div>
@@ -589,7 +589,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
 <section class="section" id="founder">
   <div class="wrap founder">
     <div class="reveal">
-      <span class="f-tag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> A student-led project</span>
+      <span class="f-tag"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> A student-led project</span>
       <h2>Hi — I built AppGap.</h2>
       <p class="body">
         Here's what I wish every student knew: the playbook that gets people into great schools
@@ -640,7 +640,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
       <p>Takes a few minutes. Free to get started — no card required.</p>
       <div class="hero-cta">
         <a class="btn btn-light btn-lg" data-magnetic href="#">Try AppGap free
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
     </div>
@@ -654,7 +654,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
     <div class="ft-top">
       <div>
         <a class="brand" href="#top">
-          <svg class="mark" viewBox="0 0 36 44" aria-label="AppGap logo"><path class="body" d="M17 7 Q18 2 19 7 L34.5 43 L26 43 L19 27 Q18 24 17 27 L10 43 L1.5 43 Z"/><rect class="blk" x="10" y="33" width="6" height="6" rx="1.5"/><rect class="blk" x="20" y="33" width="6" height="6" rx="1.5"/><line class="bar" x1="16" y1="36" x2="20" y2="36" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="mark" viewBox="0 0 36 44" role="img" aria-label="AppGap logo"><path class="body" d="M17 7 Q18 2 19 7 L34.5 43 L26 43 L19 27 Q18 24 17 27 L10 43 L1.5 43 Z"/><rect class="blk" x="10" y="33" width="6" height="6" rx="1.5"/><rect class="blk" x="20" y="33" width="6" height="6" rx="1.5"/><line class="bar" x1="16" y1="36" x2="20" y2="36" stroke-width="1.5" stroke-linecap="round"/></svg>
           AppGap
         </a>
         <p class="desc">An independent, student-led project built to help students navigate the college admissions process with honest, AI-powered guidance.</p>
@@ -673,7 +673,7 @@ footer.ft{ border-top:1px solid var(--line); background:var(--bg-2); padding:cla
     </div>
     <div class="ft-bot">
       <span>© 2026 AppGap. All rights reserved.</span>
-      <span style="font-family:'Caveat';font-weight:700;font-size:1.05rem;color:var(--teal-deep)">college admissions, finally clear.</span>
+      <span style="font-family:'Caveat', cursive;font-weight:700;font-size:1.05rem;color:var(--teal-deep)">college admissions, finally clear.</span>
     </div>
   </div>
 </footer>
