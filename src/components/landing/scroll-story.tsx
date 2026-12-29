@@ -300,7 +300,7 @@ function Window({ children }: { children: React.ReactNode }) {
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="ml-3 hidden flex-1 rounded-md bg-white/5 px-3 py-1 text-xs text-white/40 sm:block">
-          appgap.co/dashboard
+          tryappgap.com/dashboard
         </span>
       </div>
       <div className="p-5 sm:p-7">{children}</div>
