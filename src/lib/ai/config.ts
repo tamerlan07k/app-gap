@@ -23,6 +23,7 @@ export type FeatureKey =
   | "opportunityExperiment" // Awards: "Test an Opportunity" — concise application-value assessment (Gemini, metered per use)
   | "roadmapGeneration" // My Roadmap: one bounded, personalized four-branch plan per account (free + Pro, lifetime-once)
   | "calendarGeneration" // My Roadmap: one deterministic application calendar per account (free + Pro, lifetime-once, no AI)
+  | "commonAppReview" // Common App workspace: Gappy's holistic review of the assembled application (Pro-only, metered)
   | "opportunityFinder"; // internships / research / competitions finder (future, data-backed)
 
 export type FeatureConfig = {
@@ -169,6 +170,20 @@ export const AI_FEATURES = {
     temperature: 0.4,
     description:
       "My Roadmap — selects, prioritizes, and personalizes milestones from the approved roadmap library into a grade- and deadline-aware four-branch plan (never invents milestones, routes, or admissions claims)",
+  },
+  // Common App workspace → Gappy's application review. Reads the student's
+  // assembled Common App (profile/family/education/testing/activities/writing)
+  // plus deterministic completeness/consistency findings, and INTERPRETS the
+  // qualitative dimensions deterministic checks can't judge: clarity, presentation,
+  // and application strategy, plus nuanced cross-section consistency. Analytic, not
+  // generative (it never rewrites the student's answers), so a low temperature for
+  // steady, reproducible marks. Cheap Flash tier keeps the per-review cost tiny; a
+  // full application is long, so the prompt is built to stay well inside the budget.
+  commonAppReview: {
+    model: "google/gemini-2.5-flash",
+    temperature: 0.2,
+    description:
+      "Common App review — Gappy's holistic read of the assembled application: clarity, presentation, application strategy, and cross-section consistency (annotates and coaches, never rewrites or invents the student's answers)",
   },
 } satisfies Partial<Record<FeatureKey, FeatureConfig>>;
 
@@ -477,6 +492,29 @@ export const FEATURE_ACCESS: Record<
   calendarGeneration: {
     free: { enabled: true, limit: 1, window: "lifetime" },
     pro: { enabled: true, limit: 1, window: "lifetime" },
+  },
+  // Common App workspace — available to BOTH tiers. The workspace itself —
+  // filling in sections, autosave, the live document preview, the instant
+  // deterministic checks, and PDF export — is all free of AI cost; only Gappy's
+  // AI review is metered here. Free gets a small monthly allowance (5) so a
+  // student can try it and re-review a few times; Pro gets a larger monthly
+  // allowance (10) for iterative re-review after each revision. Flash keeps each
+  // review (a long, whole-application prompt) well under a cent, so even the Pro
+  // cap stays comfortably inside the per-user AI budget. Recorded only on a
+  // successful review, so a failed run never consumes an allowance.
+  commonAppReview: {
+    free: {
+      enabled: true,
+      limit: 5,
+      window: "month",
+      model: "google/gemini-2.5-flash",
+    },
+    pro: {
+      enabled: true,
+      limit: 10,
+      window: "month",
+      model: "google/gemini-2.5-flash",
+    },
   },
   opportunityFinder: {
     free: { enabled: false, limit: 0, window: null },

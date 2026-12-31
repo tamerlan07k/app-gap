@@ -6,9 +6,10 @@ import { DashboardNav } from "~/components/dashboard-nav";
 
 // Renders the authenticated app shell. Most sections show the main sidebar next
 // to the content. The self-navigating workspaces — My Profile
-// (/dashboard/profile*) and Application Writing (/dashboard/application-writing*)
-// — hide the main sidebar and present their own internal nav + back button (see
-// their respective layout.tsx).
+// (/dashboard/profile*), Application Writing (/dashboard/application-writing*),
+// and the Common App workspace (/dashboard/common-app*) — hide the main sidebar
+// and present their own internal nav + back button (see their respective
+// layout.tsx).
 export function DashboardShell({
   isAdmin,
   children,
@@ -19,7 +20,8 @@ export function DashboardShell({
   const pathname = usePathname();
   const inOwnWorkspace =
     pathname.startsWith("/dashboard/profile") ||
-    pathname.startsWith("/dashboard/application-writing");
+    pathname.startsWith("/dashboard/application-writing") ||
+    pathname.startsWith("/dashboard/common-app");
 
   if (inOwnWorkspace) {
     return <>{children}</>;

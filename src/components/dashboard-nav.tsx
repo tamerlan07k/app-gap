@@ -3,6 +3,7 @@
 import {
   CalendarDays,
   Compass,
+  FileText,
   Gauge,
   GraduationCap,
   Home,
@@ -65,6 +66,12 @@ const navGroups: NavGroup[] = [
         href: "/dashboard/application-writing",
         icon: PenLine,
         activePrefix: "/dashboard/application-writing",
+      },
+      {
+        label: "Common App",
+        href: "/dashboard/common-app",
+        icon: FileText,
+        activePrefix: "/dashboard/common-app",
       },
     ],
   },
