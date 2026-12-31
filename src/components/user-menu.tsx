@@ -10,10 +10,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
+import { GappyReactive } from "~/components/gappy/gappy-reactive";
+import type { GappyConfig } from "~/lib/gappy";
 import { cn } from "~/lib/utils";
 
 type UserMenuProps = {
   firstName: string | null;
+  gappy: GappyConfig;
   isAdmin?: boolean;
   signOutAction: () => void | Promise<void>;
 };
@@ -21,9 +24,12 @@ type UserMenuProps = {
 const itemClass =
   "flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground outline-none transition-colors data-[highlighted]:bg-muted focus-visible:bg-muted";
 
-export function UserMenu({ firstName, isAdmin, signOutAction }: UserMenuProps) {
-  const initial = (firstName?.trim()?.[0] ?? "A").toUpperCase();
-
+export function UserMenu({
+  firstName,
+  gappy,
+  isAdmin,
+  signOutAction,
+}: UserMenuProps) {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
@@ -31,8 +37,12 @@ export function UserMenu({ firstName, isAdmin, signOutAction }: UserMenuProps) {
           type="button"
           className="flex items-center gap-2 rounded-full border border-border/70 bg-background py-1 pl-1 pr-3 text-sm font-semibold transition-colors hover:bg-muted"
         >
-          <span className="flex size-7 items-center justify-center rounded-full bg-brand-teal text-xs font-bold text-primary-foreground">
-            {initial}
+          <span className="flex size-7 items-center justify-center overflow-hidden rounded-full bg-brand-teal/10 ring-1 ring-brand-teal/20">
+            <GappyReactive
+              config={gappy}
+              className="size-6"
+              title="Your Gappy"
+            />
           </span>
           <span className="hidden sm:inline">{firstName ?? "Account"}</span>
           <ChevronDown className="size-4 text-muted-foreground" />

@@ -3,6 +3,7 @@ import { signOut } from "~/app/auth/actions";
 import { AppGapLogo } from "~/components/logo";
 import { Button } from "~/components/ui/button";
 import { UserMenu } from "~/components/user-menu";
+import { normalizeGappyConfig } from "~/lib/gappy";
 import { isAdmin } from "~/lib/is-admin";
 import { createClient } from "~/lib/supabase/server";
 import { getFirstName } from "~/lib/user";
@@ -14,6 +15,7 @@ export async function Navbar() {
   } = await supabase.auth.getUser();
 
   const firstName = user ? getFirstName(user) : null;
+  const gappy = normalizeGappyConfig(user?.user_metadata?.gappy);
 
   return (
     <nav className="sticky top-0 z-50 border-b border-border/70 bg-background/70 backdrop-blur-xl">
@@ -29,6 +31,7 @@ export async function Navbar() {
           {user ? (
             <UserMenu
               firstName={firstName}
+              gappy={gappy}
               isAdmin={isAdmin(user.email)}
               signOutAction={signOut}
             />
