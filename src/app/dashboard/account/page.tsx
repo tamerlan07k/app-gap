@@ -1,8 +1,10 @@
 import { redirect } from "next/navigation";
 import { signOut } from "~/app/auth/actions";
 import { Button } from "~/components/ui/button";
+import { normalizeGappyConfig } from "~/lib/gappy";
 import { createClient } from "~/lib/supabase/server";
 import { getFirstName, getLastName } from "~/lib/user";
+import { GappyCard } from "./gappy-card";
 
 export default async function AccountPage() {
   const supabase = await createClient();
@@ -14,6 +16,7 @@ export default async function AccountPage() {
 
   const firstName = getFirstName(user);
   const lastName = getLastName(user);
+  const gappy = normalizeGappyConfig(user.user_metadata?.gappy);
 
   const fields = [
     { label: "First name", value: firstName },
@@ -47,6 +50,8 @@ export default async function AccountPage() {
           ))}
         </dl>
       </div>
+
+      <GappyCard initial={gappy} />
 
       <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
         <h2 className="mb-1 text-sm font-semibold">Sign out</h2>
