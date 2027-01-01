@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { HistoryControls } from "~/components/history-controls";
 import { OnboardingStepper } from "~/components/onboarding-stepper";
 import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
 import { useHistory } from "~/hooks/use-history";
 import { loadSchoolTypeFromDb, saveSchoolTypeToDb } from "~/lib/profile-db";
 import { loadSchoolInfo, saveSchoolInfo } from "~/lib/profile-storage";
@@ -58,6 +59,7 @@ export default function SchoolTypePage() {
     canUndo,
     canRedo,
   } = useHistory("");
+  const [schoolName, setSchoolName] = useState("");
   const [isLoaded, setIsLoaded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -66,7 +68,10 @@ export default function SchoolTypePage() {
     async function load() {
       const dbData = await loadSchoolTypeFromDb();
       const data = dbData ?? loadSchoolInfo();
-      if (data) resetSchoolType(data.schoolType);
+      if (data) {
+        resetSchoolType(data.schoolType);
+        setSchoolName(data.schoolName ?? "");
+      }
       setIsLoaded(true);
     }
     load();
@@ -75,15 +80,15 @@ export default function SchoolTypePage() {
   // Persist to localStorage on every change
   useEffect(() => {
     if (!isLoaded) return;
-    saveSchoolInfo({ schoolType });
-  }, [schoolType, isLoaded]);
+    saveSchoolInfo({ schoolType, schoolName });
+  }, [schoolType, schoolName, isLoaded]);
 
   async function handleContinue() {
     if (isSaving) return;
     setSaveError(null);
     setIsSaving(true);
     try {
-      await saveSchoolTypeToDb({ schoolType });
+      await saveSchoolTypeToDb({ schoolType, schoolName });
       router.push("/profile/career-direction");
     } catch {
       setSaveError(
@@ -185,6 +190,23 @@ export default function SchoolTypePage() {
           </div>
           <p className="text-xs text-muted-foreground">
             Optional — you can skip this and continue.
+          </p>
+        </div>
+
+        {/* High school name — shown on your recommender résumé. */}
+        <div className="space-y-2">
+          <label htmlFor="school-name" className="font-semibold">
+            What's the name of your high school?
+          </label>
+          <Input
+            id="school-name"
+            value={schoolName}
+            onChange={(e) => setSchoolName(e.target.value)}
+            placeholder="e.g. Lincoln High School"
+            maxLength={120}
+          />
+          <p className="text-xs text-muted-foreground">
+            Optional. We show this on the résumé you build for recommenders.
           </p>
         </div>
 

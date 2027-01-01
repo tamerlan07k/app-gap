@@ -321,6 +321,36 @@
   }
 }
 
+/* ── Rec Letters résumé print / export-to-PDF ─────────────────────────────── */
+/* Same technique as the Common App preview, but scoped with :has() to the résumé
+   overlay so it only takes over printing while that overlay is open, and never
+   interferes with the Common App print rules (the two never share a page). Screen
+   zoom rides the --resume-zoom custom property; print resets it to 1. */
+.resume-print-root {
+  zoom: var(--resume-zoom, 1);
+}
+@media print {
+  body:has(.resume-print-root) * {
+    visibility: hidden;
+  }
+  body:has(.resume-print-root) .resume-print-root,
+  body:has(.resume-print-root) .resume-print-root * {
+    visibility: visible;
+  }
+  body:has(.resume-print-root) .resume-print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    zoom: 1;
+  }
+  .resume-page {
+    box-shadow: none;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+}
+
 /* ── Scroll-driven reveal (progressive enhancement) ──────────────────────── */
 
 @supports (animation-timeline: view()) {
