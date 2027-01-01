@@ -728,6 +728,7 @@ type SavePhase = "idle" | "saving" | "reassessing" | "reassess-error";
 export function ProfileEditWorkspace({
   initialInfo,
   initialSchoolType,
+  initialSchoolName,
   initialCourses,
   initialDirection,
   initialActivities,
@@ -735,6 +736,7 @@ export function ProfileEditWorkspace({
 }: {
   initialInfo: AcademicInfo;
   initialSchoolType: string;
+  initialSchoolName: string;
   initialCourses: Course[];
   initialDirection: CareerDirection;
   initialActivities: Activity[];
@@ -747,6 +749,7 @@ export function ProfileEditWorkspace({
   // ── Section state (local draft — nothing persists until Save) ──
   const [info, setInfo] = useState(initialInfo);
   const [schoolType, setSchoolType] = useState(initialSchoolType);
+  const [schoolName, setSchoolName] = useState(initialSchoolName);
   const [courses, setCourses] = useState(initialCourses);
   const [direction, setDirection] = useState(initialDirection);
   const [activities, setActivities] = useState(initialActivities);
@@ -975,7 +978,7 @@ export function ProfileEditWorkspace({
     setPhase("saving");
     try {
       await saveStep1ToDb(info, courses);
-      await saveSchoolTypeToDb({ schoolType });
+      await saveSchoolTypeToDb({ schoolType, schoolName });
       await saveStep2ToDb(direction);
       await saveStep3ToDb(activities, awards);
     } catch {
@@ -1139,6 +1142,16 @@ export function ProfileEditWorkspace({
               </option>
             ))}
           </select>
+        </Field>
+
+        <Field id="school-name" label="High school name" hint="optional">
+          <Input
+            id="school-name"
+            value={schoolName}
+            onChange={(e) => setSchoolName(e.target.value)}
+            placeholder="e.g. Lincoln High School"
+            maxLength={120}
+          />
         </Field>
 
         <Field id="class-rank-type" label="Class rank" hint="optional">

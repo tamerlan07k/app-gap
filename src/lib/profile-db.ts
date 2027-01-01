@@ -320,12 +320,15 @@ export async function loadSchoolTypeFromDb(): Promise<HighSchoolInfo | null> {
 
     const { data: p } = await supabase
       .from("profiles")
-      .select("school_type")
+      .select("school_type, high_school")
       .eq("id", user.id)
       .maybeSingle();
 
-    if (!p?.school_type) return null;
-    return { schoolType: p.school_type as string };
+    if (!p?.school_type && !p?.high_school) return null;
+    return {
+      schoolType: (p.school_type as string) ?? "",
+      schoolName: (p.high_school as string) ?? "",
+    };
   } catch {
     return null;
   }
@@ -480,6 +483,7 @@ export async function saveSchoolTypeToDb(data: HighSchoolInfo): Promise<void> {
     {
       id: user.id,
       school_type: data.schoolType || null,
+      high_school: data.schoolName?.trim() || null,
       updated_at: new Date().toISOString(),
     },
     { onConflict: "id" },

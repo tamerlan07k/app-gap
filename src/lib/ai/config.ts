@@ -24,6 +24,8 @@ export type FeatureKey =
   | "roadmapGeneration" // My Roadmap: one bounded, personalized four-branch plan per account (free + Pro, lifetime-once)
   | "calendarGeneration" // My Roadmap: one deterministic application calendar per account (free + Pro, lifetime-once, no AI)
   | "commonAppReview" // Common App workspace: Gappy's holistic review of the assembled application (Pro-only, metered)
+  | "recLetterEmail" // Rec Letters: AI-drafted recommendation request email (Pro-only, metered)
+  | "recLetterResume" // Rec Letters: AI-written résumé prose for a recommender packet (Pro-only, metered)
   | "opportunityFinder"; // internships / research / competitions finder (future, data-backed)
 
 export type FeatureConfig = {
@@ -184,6 +186,30 @@ export const AI_FEATURES = {
     temperature: 0.2,
     description:
       "Common App review — Gappy's holistic read of the assembled application: clarity, presentation, application strategy, and cross-section consistency (annotates and coaches, never rewrites or invents the student's answers)",
+  },
+  // Rec Letters → the recommendation-request email draft. Gappy writes a polite,
+  // personalized email the student asks a teacher with, grounded strictly in the
+  // student's compiled packet (never inventing achievements). Generative but
+  // short and bounded, and the structural coaching (subject mix, grade recency,
+  // STEM-for-engineering) is deterministic — so this runs on the cheap Flash tier
+  // at a slightly warmer temperature for a natural, human tone.
+  recLetterEmail: {
+    model: "google/gemini-2.5-flash",
+    temperature: 0.6,
+    description:
+      "Rec Letters — drafts a warm, personalized recommendation-request email grounded in the student's packet (coaches and drafts an ask; never invents the student's achievements and never sends mail)",
+  },
+  // Rec Letters → the résumé prose for a recommender packet. Writes a natural,
+  // human-sounding professional summary plus a short personal note to the
+  // recommender, grounded in the packet + the student's reflection answers. The
+  // structured résumé body (education, activities, awards) is rendered from data,
+  // not generated. Slightly warm so it doesn't read like a template, but the
+  // prompt bans em dashes and AI clichés and forbids inventing anything.
+  recLetterResume: {
+    model: "google/gemini-2.5-flash",
+    temperature: 0.5,
+    description:
+      "Rec Letters — writes the human-toned résumé prose (a professional summary + a short note to the recommender) grounded strictly in the student's packet and reflections (never invents achievements)",
   },
 } satisfies Partial<Record<FeatureKey, FeatureConfig>>;
 
@@ -512,6 +538,35 @@ export const FEATURE_ACCESS: Record<
     pro: {
       enabled: true,
       limit: 10,
+      window: "month",
+      model: "google/gemini-2.5-flash",
+    },
+  },
+  // Rec Letters → the AI request-email draft. Pro-only (the deterministic Gappy
+  // coaching and the packet are FREE for everyone; only the drafted email is
+  // metered). Flash keeps each short draft well under a cent, so the monthly cap
+  // is generous enough to draft + re-draft for every recommender without denting
+  // the per-user AI budget. Recorded only on a successful draft, so a failed run
+  // never consumes an allowance.
+  recLetterEmail: {
+    free: { enabled: false, limit: 0, window: null },
+    pro: {
+      enabled: true,
+      limit: 30,
+      window: "month",
+      model: "google/gemini-2.5-flash",
+    },
+  },
+  // Rec Letters → the résumé prose generator. Pro-only and metered like the email
+  // draft (managing recommenders, saving reflections, and editing/exporting an
+  // already-generated résumé are all free). Flash keeps each short generation well
+  // under a cent; the monthly cap covers a résumé per recommender with room to
+  // re-generate. Recorded only on success, so a failed run never consumes it.
+  recLetterResume: {
+    free: { enabled: false, limit: 0, window: null },
+    pro: {
+      enabled: true,
+      limit: 30,
       window: "month",
       model: "google/gemini-2.5-flash",
     },

@@ -8,6 +8,7 @@ import {
   GraduationCap,
   Home,
   type LucideIcon,
+  Mail,
   PenLine,
   User,
 } from "lucide-react";
@@ -72,6 +73,12 @@ const navGroups: NavGroup[] = [
         href: "/dashboard/common-app",
         icon: FileText,
         activePrefix: "/dashboard/common-app",
+      },
+      {
+        label: "Rec Letters",
+        href: "/dashboard/rec-letters",
+        icon: Mail,
+        activePrefix: "/dashboard/rec-letters",
       },
     ],
   },

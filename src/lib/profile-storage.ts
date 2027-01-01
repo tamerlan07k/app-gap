@@ -82,6 +82,8 @@ export interface Step1Data {
 
 export interface HighSchoolInfo {
   schoolType: string;
+  /** Free-text name of the high school (e.g. "Lincoln High School"). */
+  schoolName: string;
 }
 
 // Optional onboarding personal statement. `choice` is the gate answer

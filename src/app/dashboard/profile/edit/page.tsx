@@ -125,6 +125,7 @@ export default async function ProfileEditPage() {
     <ProfileEditWorkspace
       initialInfo={info}
       initialSchoolType={str(p.school_type) ?? ""}
+      initialSchoolName={str(p.high_school) ?? ""}
       initialCourses={courses}
       initialDirection={direction}
       initialActivities={activities}
